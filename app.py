@@ -7,46 +7,49 @@ id = 1
 def create_user():
     global id
     data = request.get_json()
-    usuario = (
-        {'id': id,
+    usuario = {
+        'id': id,
         'nome': data.get('nome'),
-        'idade': data.ger('idade'),
+        'idade': data.get('idade'), 
         'sexo': data.get('sexo'),
-        'email': data.get('email')})
+        'email': data.get('email')
+    }
     usuarios[id] = usuario
     id += 1
-    return jsonify(usuarios)
+   
+    return jsonify(usuario), 201
 
 @app.route('/user/<int:id>', methods=['GET'])
 def get_user(id):
     if id in usuarios:
         return jsonify(usuarios[id])
     else:
-        return jsonify({'mensagem': 'Usuário não encontrado'})
+   
+        return jsonify({'mensagem': 'Usuário não encontrado'}), 404
     
 @app.route('/user/<int:id>', methods=['PUT'])
 def update_user(id):
     if id in usuarios:
-        data = request.json()
-        usuario = (
-        {'id': id,
-        'nome': data.get('nome'),
-        'idade': data.ger('idade'),
-        'sexo': data.get('sexo'),
-        'email': data.get('email')})
+        data = request.get_json() 
+        usuario = {
+            'id': id,
+            'nome': data.get('nome'),
+            'idade': data.get('idade'), 
+            'sexo': data.get('sexo'),
+            'email': data.get('email')
+        }
         usuarios[id] = usuario
-        return jsonify(usuarios)
+        return jsonify(usuario)
     else:
-        return jsonify({'mensagem': 'Usuário não encontrado'})
+        return jsonify({'mensagem': 'Usuário não encontrado'}), 404
     
 @app.route('/user/<int:id>', methods=['DELETE'])
 def delete_user(id):
     if id in usuarios:
-        del(usuarios[id])
-        return jsonify ({'mensagem': 'Usuário deletado'})
+        del usuarios[id]
+        return jsonify({'mensagem': 'Usuário deletado'})
     else:
-        return jsonify({'mensagem': 'Usuário não encontrado'})
-
+        return jsonify({'mensagem': 'Usuário não encontrado'}), 404
 
 if __name__ == '__main__':
     app.run(debug=True)
